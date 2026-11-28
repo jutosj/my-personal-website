@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import Link from "next/link";
 import { FillText } from "./fill-text";
 import { HelixCanvas } from "./helix-canvas";
 import {
@@ -24,7 +25,9 @@ import { d } from "./motion";
 import { Parallax, ScrollRows, type RowPart } from "./motion-client";
 import { PokeBubble } from "./poke";
 import { SpyList } from "./spy-list";
+import { EDUCATION, EXTRA } from "./profile";
 import { CLINIC, CONTACT, SITE, lineUrl, mailUrl, telUrl } from "./site-config";
+import { JsonLd, personJsonLd, websiteJsonLd } from "./seo";
 
 // วางรูปหมอกิต (แนะนำ PNG พื้นหลังโปร่งใส) ไว้ที่ public/portrait.png แล้วส่วนหัวจะใช้รูปจริงเอง
 const PORTRAIT = ["portrait.png", "portrait.webp", "portrait.jpg"].find((f) =>
@@ -78,23 +81,6 @@ const SPECIALTIES = [
   { title: "Comprehensive Stool Testing", th: "การตรวจอุจจาระแบบละเอียด", body: "ตรวจอุจจาระอย่างละเอียด เพื่อประเมินสุขภาพของลำไส้" },
 ] as const;
 
-const EDUCATION = [
-  { year: "2023", title: "Board Certified, ABAARM", place: "American Board of Anti-Aging and Regenerative Medicine, Chicago" },
-  { year: "2023", title: "Certificate in Chelation Therapy", place: "Thai Chelation Medical Association" },
-  { year: "2023", title: "Certificate in Lifestyle Medicine", place: "Public Health, กรุงเทพฯ" },
-  { year: "2022", title: "Master of Business Administration", place: "University of Michigan, Stephen M. Ross School of Business" },
-  { year: "2022", title: "Diploma in Preventive Medicine", place: "Public Health, กรุงเทพฯ" },
-  { year: "2015", title: "แพทยศาสตรบัณฑิต (M.D.)", place: "จุฬาลงกรณ์มหาวิทยาลัย" },
-] as const;
-
-const EXTRA = [
-  "Member of the American Academy of Anti-Aging Medicine",
-  "Certified Project Management – IPMA Level D",
-  "International Symposium in Practical Cell & Exosome Therapy",
-  "อบรม Urine Organic Profile และ Comprehensive Stool Testing",
-  "อบรม Botulinum Toxin, Thread Lifting และ Dermal Fillers",
-] as const;
-
 const FORMATS = [
   { icon: FileTextIcon, title: "บทความสั้น", body: "อ่านจบในไม่กี่นาที เลือกมาทีละเรื่อง เข้าใจประเด็นหลักได้เร็ว" },
   { icon: BookIcon, title: "สรุปงานวิจัย", body: "ย่อเรื่องยากให้อ่านง่าย พร้อมระบุแหล่งที่มา ให้ตามไปอ่านต่อเองได้" },
@@ -126,6 +112,8 @@ const NAV = [
   { href: "#topics", label: "ความเชี่ยวชาญ", en: "Specializations" },
   { href: "#about", label: "ประวัติ", en: "About" },
   { href: "#clinic", label: "คลินิก", en: "Clinic" },
+  { href: "/blog", label: "บทความ", en: "Journal" },
+  { href: "/about", label: "เกี่ยวกับหมอกิต", en: "Profile" },
   { href: "#contact", label: "ติดต่อ", en: "Contact" },
 ] as const;
 
@@ -406,8 +394,12 @@ export default function Home() {
             บทความและความรู้
           </h2>
           <p className="reveal mt-4 max-w-2xl text-body text-fg-muted" style={d(160)}>
-            กำลังเตรียมเนื้อหาชุดแรก เร็ว ๆ นี้จะทยอยเผยแพร่ในรูปแบบเหล่านี้
+            ทุกบทความอ้างอิงงานวิจัยและแนวทางเวชปฏิบัติ ทยอยเผยแพร่ในรูปแบบเหล่านี้
           </p>
+          <Link href="/blog" className="btn btn-fresh focus-ring reveal mt-6" style={d(220)}>
+            อ่านบทความทั้งหมด
+            <ArrowRightIcon className="h-5 w-5" />
+          </Link>
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {FORMATS.map(({ icon: Icon, title, body }, i) => (
               <li key={title} className="card lift reveal" style={d(i * 140)}>
@@ -415,7 +407,7 @@ export default function Home() {
                   <span className="lift-icon flex h-12 w-12 items-center justify-center rounded-full bg-surface-2 text-fg">
                     <Icon />
                   </span>
-                  <span className="tag">เร็ว ๆ นี้</span>
+                  
                 </div>
                 <h3 className="mt-5 font-display text-subheading font-semibold text-fg">{title}</h3>
                 <p className="mt-2 text-body text-fg-muted">{body}</p>
@@ -523,6 +515,7 @@ export default function Home() {
           <p className="mt-4 text-small">© {SITE.fullName} สงวนลิขสิทธิ์ · ภาพประกอบจาก Unsplash</p>
         </div>
       </footer>
+      <JsonLd graph={[websiteJsonLd(), personJsonLd()]} />
     </>
   );
 }

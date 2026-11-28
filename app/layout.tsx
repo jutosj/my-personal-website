@@ -25,20 +25,21 @@ const charm = Charm({
   display: "swap",
 });
 
-const siteOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin),
+  metadataBase: new URL(SITE.url),
   title: SITE.title,
   description: SITE.description,
+  applicationName: `${SITE.name} | ${SITE.fullName}`,
+  authors: [{ name: SITE.fullName, url: `${SITE.url}/about` }],
+  creator: SITE.fullName,
+  alternates: { canonical: "/" },
   openGraph: {
     title: SITE.title,
     description: SITE.description,
     type: "website",
+    url: "/",
     locale: "th_TH",
-    siteName: SITE.name,
+    siteName: `${SITE.name} | ${SITE.fullName}`,
   },
   twitter: {
     card: "summary",

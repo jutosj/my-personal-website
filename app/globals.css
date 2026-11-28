@@ -406,3 +406,35 @@ details[open] > p { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   mask-image: linear-gradient(to top, transparent 0%, #000 22%), linear-gradient(to right, transparent 0%, #000 14%, #000 88%, transparent 100%);
   mask-composite: intersect;
 }
+
+/* ---------- Blog article ---------- */
+.article-body { margin-top: 2.5rem; color: var(--fg); }
+.article-body section { scroll-margin-top: 1.5rem; }
+.article-body h2 {
+  margin-top: 3rem;
+  font-family: var(--font-serif-th), serif;
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  font-weight: 600;
+}
+.article-body h3 { margin-top: 1.75rem; font-size: var(--text-subheading); font-weight: 600; }
+.article-body p { margin-top: 1rem; color: var(--fg-muted); }
+.article-body ul { margin-top: 1rem; padding-left: 1.4rem; list-style: disc; color: var(--fg-muted); }
+.article-body li { margin-top: 0.5rem; }
+.article-body li::marker { color: var(--fresh); }
+.article-note {
+  border-left: 3px solid var(--fresh);
+  padding: 0.25rem 0 0.25rem 1rem;
+  font-size: var(--text-small);
+}
+.article-table { margin-top: 1.25rem; border: 1px solid var(--line-dark); border-radius: 1rem; overflow: hidden; }
+.article-table table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--text-small); }
+.article-table caption { caption-side: top; text-align: left; padding: 0.75rem 1rem; color: var(--fg-muted); background: var(--surface-2); }
+.article-table th, .article-table td { padding: 0.65rem 1rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line-dark); overflow-wrap: anywhere; }
+.article-table thead th { background: var(--surface); color: var(--fg); font-weight: 600; }
+.article-table tbody th { color: var(--fg); font-weight: 600; }
+.article-table td { color: var(--fg-muted); }
+.article-refs { margin-top: 1rem; padding-left: 1.4rem; list-style: decimal; font-size: var(--text-small); }
+.article-refs li { margin-top: 0.6rem; color: var(--fg-muted); }
+.article-refs a { color: var(--fg-muted); text-decoration: underline; text-decoration-color: var(--line-dark); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.article-refs a:hover { color: var(--fresh); }
