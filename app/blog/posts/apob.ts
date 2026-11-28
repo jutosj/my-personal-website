@@ -1,41 +1,6 @@
-// บทความทั้งหมดของ blog อยู่ที่ไฟล์นี้
-// status "draft" = แสดงได้ แต่มีป้าย "ร่าง" ติด noindex และไม่อยู่ใน sitemap/หน้ารวม จนกว่าหมอกิตตรวจแล้วเปลี่ยนเป็น "published"
-// ทุกตัวเลขทางการแพทย์ต้องมาจากโน้ตใน vault ที่ตรวจกับ paper แล้ว (Research/Longevity, Research/Hormone)
+import { pubmed, type Post } from "./types";
 
-export type Block =
-  | { type: "p"; text: string }
-  | { type: "ul"; items: string[] }
-  | { type: "table"; head: string[]; rows: string[][]; caption?: string }
-  | { type: "note"; text: string };
-
-export type Section = { id: string; heading: string; blocks: Block[] };
-
-export type Reference = { label: string; url: string };
-
-export type Post = {
-  slug: string;
-  status: "draft" | "published";
-  title: string; // H1
-  seoTitle: string; // <title> ไม่เกิน ~60 ตัวอักษร
-  description: string; // meta description ~120–160 ตัวอักษร
-  category: string;
-  keywords: string[];
-  datePublished: string; // ISO 8601 พร้อม timezone
-  dateModified: string;
-  reviewedAt?: string; // วันที่แพทย์ตรวจทาน (ใส่เมื่อหมอกิตตรวจแล้ว)
-  readingMinutes: number;
-  answer: string; // คำตอบสั้นย่อหน้าแรก (ให้ Google/AI ดึงไปตอบได้ทันที)
-  keyPoints: string[];
-  sections: Section[];
-  faq: { q: string; a: string }[];
-  references: Reference[];
-  vaultNote: string; // ที่มาใน vault สำหรับตรวจย้อน (ไม่แสดงบนเว็บ)
-};
-
-const pubmed = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
-
-export const POSTS: Post[] = [
-  {
+export const apob: Post = {
     slug: "apob",
     status: "published",
     title: "ApoB คืออะไร ต่างจาก LDL อย่างไร และใครควรตรวจ",
@@ -90,7 +55,7 @@ export const POSTS: Post[] = [
           },
           {
             type: "note",
-            text: "งานเหล่านี้เป็นข้อมูลเชิงสังเกตและพันธุกรรม ยังไม่มีงานทดลองที่ให้การรักษาโดยใช้ ApoB เป็นเป้าแทน LDL-C โดยตรง",
+            text: "งานเหล่านี้เป็นข้อมูลเชิงสังเกตและพันธุกรรม งานทดลองที่ใช้ ApoB เป็นเป้าการรักษาโดยตรงยังมีน้อย แนวทางยุโรปจึงให้น้ำหนักเป้า ApoB เพียงระดับปานกลาง",
           },
         ],
       },
@@ -215,8 +180,4 @@ export const POSTS: Post[] = [
       { label: "Sniderman AD et al. Apolipoprotein B particles and cardiovascular disease: a narrative review. JAMA Cardiol 2019. PMID 31642874", url: pubmed("31642874") },
     ],
     vaultNote: "Research/Longevity/ApoB - ตัววัดความเสี่ยงหลอดเลือดแข็ง.md (ตรวจ 28/11/2026)",
-  },
-];
-
-export const publishedPosts = () => POSTS.filter((p) => p.status === "published");
-export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug);
+  };

@@ -8,7 +8,7 @@ import { SubFooter, SubHeader } from "../sub-header";
 
 export const metadata: Metadata = {
   title: `หมอกิต นพ.จุทศ จักกายชวดล (Dr. Jutos Jakkaichawadol) | ประวัติ`,
-  description: `ประวัติ ${SITE.fullName} (${SITE.name}) ${SITE.credentials} แพทย์ด้าน Longevity ฮอร์โมน และเวชศาสตร์ฟื้นฟู ที่ ${CLINIC.name} การศึกษา วุฒิบัตร และช่องทางติดตาม`,
+  description: `ประวัติ ${SITE.fullName} (${SITE.name}) ${SITE.credentials} ${SITE.jobTitle} ที่ ${CLINIC.name} การศึกษา วุฒิบัตร และช่องทางติดตาม`,
   alternates: { canonical: "/about" },
   openGraph: { type: "profile", url: "/about", title: `${SITE.fullName} (${SITE.name})`, locale: "th_TH" },
 };
@@ -37,14 +37,22 @@ export default function AboutPage() {
               Dr. {SITE.englishName}, {SITE.credentials}
             </p>
             <p className="mt-6 text-body text-fg-muted">
-              ผม {SITE.fullName} หรือ “{SITE.name}” แพทย์ด้านเวชศาสตร์ชะลอวัยและเวชศาสตร์ฟื้นฟู (Longevity & Regenerative Medicine)
+              ผม {SITE.fullName} หรือ “{SITE.name}” {SITE.jobTitle} ({SITE.jobTitleEn})
               ประจำ {CLINIC.name} จบแพทยศาสตรบัณฑิตจากจุฬาลงกรณ์มหาวิทยาลัย ได้วุฒิบัตร ABAARM จาก American Board of Anti-Aging and Regenerative
-              Medicine และ MBA จาก University of Michigan สนใจเรื่อง Longevity ฮอร์โมน และการตรวจเชิงป้องกัน
+              Medicine และ MBA จาก University of Michigan สนใจเรื่องการตรวจคัดกรองและการป้องกันโรคตามหลักฐานทางวิชาการ
               เว็บนี้ใช้เล่าความรู้ที่อิงงานวิจัยและแนวทางเวชปฏิบัติ พร้อมบอกให้ชัดว่าหลักฐานแข็งแค่ไหน
             </p>
-            {SITE.licenseNo && (
-              <p className="mt-3 text-small text-fg-muted">ใบอนุญาตประกอบวิชาชีพเวชกรรมเลขที่ {SITE.licenseNo}</p>
-            )}
+            <ul className="mt-4 space-y-1 text-small text-fg-muted">
+              <li>ใบอนุญาตประกอบวิชาชีพเวชกรรมเลขที่ {SITE.licenseNo}</li>
+              <li>แพทย์เฉพาะทาง {SITE.specialty}</li>
+              <li>
+                ตรวจสอบข้อมูลแพทย์ได้ที่{" "}
+                <a href="https://checkmd.tmc.or.th/" target="_blank" rel="noopener noreferrer" className="underline decoration-fresh underline-offset-4 hover:text-fresh">
+                  checkmd.tmc.or.th
+                </a>{" "}
+                (ระบบตรวจสอบรายชื่อแพทย์ของแพทยสภา)
+              </li>
+            </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/blog" className="btn btn-fresh focus-ring">อ่านบทความ</Link>
               <a href={CONTACT.tiktokUrl} target="_blank" rel="noopener noreferrer me" className="btn btn-outline focus-ring">

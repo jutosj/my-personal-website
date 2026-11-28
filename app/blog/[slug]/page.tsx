@@ -197,7 +197,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
             <p className="font-semibold text-fg">เกี่ยวกับผู้เขียน</p>
             <p className="mt-2">
               <Link href="/about" className="text-fg underline decoration-fresh underline-offset-4 hover:text-fresh">{SITE.fullName}</Link> ({SITE.name}){" "}
-              {SITE.credentials} แพทย์ด้าน Longevity ฮอร์โมน และเวชศาสตร์ฟื้นฟู
+              {SITE.credentials} {SITE.jobTitle}
               {SITE.licenseNo ? ` · ใบอนุญาตประกอบวิชาชีพเวชกรรมเลขที่ ${SITE.licenseNo}` : ""}
             </p>
             <p className="mt-3">

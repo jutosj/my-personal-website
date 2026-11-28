@@ -13,7 +13,8 @@ export function personJsonLd() {
     alternateName: SITE.alternateNames,
     honorificPrefix: "นพ.",
     honorificSuffix: SITE.credentials,
-    jobTitle: "แพทย์ด้านเวชศาสตร์ชะลอวัยและเวชศาสตร์ฟื้นฟู (Longevity & Regenerative Medicine)",
+    jobTitle: `${SITE.jobTitle} (${SITE.jobTitleEn})`,
+    medicalSpecialty: "PreventiveMedicine",
     description: SITE.description,
     url: abs("/about"),
     image: abs("/portrait.webp"),
@@ -34,6 +35,12 @@ export function personJsonLd() {
     hasCredential: [
       { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: "Doctor of Medicine (M.D.)" },
       { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: "Master of Business Administration (MBA)" },
+      {
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "certification",
+        name: `แพทย์เฉพาะทาง ${SITE.specialty}`,
+        recognizedBy: { "@type": "Organization", name: "แพทยสภา (The Medical Council of Thailand)" },
+      },
       {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "certification",

@@ -17,9 +17,6 @@ export function SubHeader() {
         <nav aria-label="เมนูหลัก" className="flex items-center gap-1 text-small sm:gap-4">
           <Link href="/blog" className="focus-ring rounded px-2 py-1 text-fg hover:text-fresh">บทความ</Link>
           <Link href="/about" className="focus-ring rounded px-2 py-1 text-fg hover:text-fresh">เกี่ยวกับหมอกิต</Link>
-          <a href={SITE.ctaUrl} target="_blank" rel="noopener noreferrer" className="btn btn-fresh btn-sm focus-ring hidden sm:inline-flex">
-            {SITE.cta}
-          </a>
         </nav>
       </div>
     </header>

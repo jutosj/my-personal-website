@@ -9,13 +9,9 @@ import {
   BookIcon,
   ChevronDownIcon,
   ExternalIcon,
-  FacebookIcon,
   FileTextIcon,
-  InstagramIcon,
   LogoMark,
-  MailIcon,
   MessageIcon,
-  PhoneIcon,
   ShieldCheckIcon,
   TikTokIcon,
 } from "./icons";
@@ -26,7 +22,7 @@ import { Parallax, ScrollRows, type RowPart } from "./motion-client";
 import { PokeBubble } from "./poke";
 import { SpyList } from "./spy-list";
 import { EDUCATION, EXTRA } from "./profile";
-import { CLINIC, CONTACT, SITE, lineUrl, mailUrl, telUrl } from "./site-config";
+import { CLINIC, CONTACT, SITE } from "./site-config";
 import { JsonLd, personJsonLd, websiteJsonLd } from "./seo";
 
 // วางรูปหมอกิต (แนะนำ PNG พื้นหลังโปร่งใส) ไว้ที่ public/portrait.png แล้วส่วนหัวจะใช้รูปจริงเอง
@@ -41,7 +37,7 @@ const MASCOT_TIPS = [
   "วันนี้ยิ้มแล้วหรือยังครับ? 😊",
 ] as const;
 
-const CONTACT_TIPS = ["ทักมาได้เลยนะครับ", "นัดล่วงหน้าสะดวกที่สุด", "ยินดีให้ข้อมูลครับ", "แล้วเจอกันนะครับ"] as const;
+const CONTACT_TIPS = ["อ่านบทความกันได้นะครับ", "ติดตามความรู้ได้ทาง TikTok ครับ", "แล้วเจอกันนะครับ"] as const;
 
 const ROWS: RowPart[][] = [
   [{ t: "Live longer", serif: true }, { t: "สุขภาพยืนยาว" }, { t: "Live better", serif: true }, { t: "ชีวิตมีคุณภาพ" }],
@@ -68,37 +64,31 @@ const PRINCIPLES = [
   { no: "03", title: "ป้องกันไว้ก่อน", body: "มองหาความเสี่ยงตั้งแต่เนิ่น ๆ บอกข้อควรระวังควบคู่กับประโยชน์เสมอ และไม่โฆษณาเกินจริง" },
 ] as const;
 
+// หัวข้อความรู้ที่เขียน (ไม่ใช่รายการบริการ และไม่ใช้คำว่า "เชี่ยวชาญ" ตาม พ.ร.บ.วิชาชีพเวชกรรม ม.28)
 const SPECIALTIES = [
-  { title: "Anti-Aging & Regenerative Medicine", th: "เวชศาสตร์ชะลอวัยและฟื้นฟู", body: "ดูแลสุขภาพเชิงรุก เพื่อคุณภาพชีวิตที่ดีในระยะยาว" },
-  { title: "Preventive Medicine", th: "เวชศาสตร์ป้องกัน", body: "ค้นหาความเสี่ยงตั้งแต่เนิ่น ๆ และวางแผนป้องกันก่อนเกิดโรค" },
-  { title: "Lifestyle Medicine", th: "เวชศาสตร์วิถีชีวิต", body: "ใช้โภชนาการ การออกกำลังกาย การนอน และการจัดการความเครียดเป็นรากฐานของสุขภาพ" },
-  { title: "Hormonal Therapy", th: "การดูแลสมดุลฮอร์โมน", body: "ประเมินและดูแลฮอร์โมนตามวัยและสภาวะของแต่ละคน ภายใต้การดูแลของแพทย์" },
-  { title: "Chelation Therapy", th: "คีเลชันบำบัด", body: "การบำบัดด้วยสารคีเลชันตามข้อบ่งชี้ ภายใต้การดูแลของแพทย์" },
-  { title: "PRP", th: "พลาสมาเกล็ดเลือดเข้มข้น", body: "การใช้พลาสมาเกล็ดเลือดเข้มข้นที่เตรียมจากเลือดของผู้รับการรักษาเอง" },
-  { title: "Exosome & Cell Therapy", th: "เอ็กโซโซมและเซลล์บำบัด", body: "ศาสตร์ใหม่ด้านเวชศาสตร์ฟื้นฟู ที่ยังมีการศึกษาวิจัยอย่างต่อเนื่อง" },
-  { title: "Personalized Genetic Analysis", th: "การวิเคราะห์พันธุกรรมเฉพาะบุคคล", body: "ใช้ข้อมูลพันธุกรรมประกอบการวางแผนดูแลสุขภาพเฉพาะบุคคล" },
-  { title: "Urine Organic Profile", th: "การตรวจสารอินทรีย์ในปัสสาวะ", body: "ตรวจสารเมตาบอไลต์ในปัสสาวะ เพื่อดูภาพรวมการทำงานของร่างกาย" },
-  { title: "Comprehensive Stool Testing", th: "การตรวจอุจจาระแบบละเอียด", body: "ตรวจอุจจาระอย่างละเอียด เพื่อประเมินสุขภาพของลำไส้" },
+  { title: "Preventive Screening", th: "การตรวจคัดกรองตามอายุ", body: "ควรตรวจอะไรเมื่อไร ตามแนวทางเวชปฏิบัติของไทยและต่างประเทศ" },
+  { title: "Lipids & Heart", th: "ไขมันและหลอดเลือดหัวใจ", body: "ApoB, Lp(a), CAC score และการประเมินความเสี่ยงหลอดเลือด" },
+  { title: "Metabolic Health", th: "เบาหวานและเมตาบอลิก", body: "HbA1c ภาวะก่อนเบาหวาน และข้อควรรู้สำหรับคนไทย" },
+  { title: "Fitness & Muscle", th: "ความฟิตและกล้ามเนื้อ", body: "VO2max ภาวะกล้ามเนื้อน้อย และการออกกำลังกายตามวัย" },
+  { title: "Nutrition", th: "โภชนาการ", body: "โปรตีนและอาหารตามวัย อิงคำแนะนำจากแนวทางสากล" },
+  { title: "Lifestyle Medicine", th: "เวชศาสตร์วิถีชีวิต", body: "การนอน ความเครียด และพฤติกรรมที่เป็นรากฐานของสุขภาพ" },
+  { title: "Hormones & Aging", th: "ฮอร์โมนตามวัย", body: "ความรู้เรื่องฮอร์โมนตามแนวทางเวชปฏิบัติ พร้อมบอกระดับหลักฐาน" },
 ] as const;
 
 const FORMATS = [
   { icon: FileTextIcon, title: "บทความสั้น", body: "อ่านจบในไม่กี่นาที เลือกมาทีละเรื่อง เข้าใจประเด็นหลักได้เร็ว" },
   { icon: BookIcon, title: "สรุปงานวิจัย", body: "ย่อเรื่องยากให้อ่านง่าย พร้อมระบุแหล่งที่มา ให้ตามไปอ่านต่อเองได้" },
-  { icon: MessageIcon, title: "เรื่องเล่าจากหน้างาน", body: "มุมมองและบทเรียนจากสิ่งที่พบจริง เล่าแบบเป็นกันเอง" },
+  { icon: MessageIcon, title: "เรื่องเล่าจากหน้างาน", body: "มุมมองและบทเรียนจากการทำงาน โดยไม่เปิดเผยข้อมูลหรือเรื่องของผู้ป่วย" },
 ] as const;
 
 const FAQS = [
   {
     q: "เว็บนี้ต่างจากเว็บของคลินิกอย่างไร",
-    a: "เว็บของคลินิกแนะนำบริการและโปรแกรมการดูแลสุขภาพ ส่วนเว็บนี้เป็นพื้นที่ส่วนตัวของผม ใช้แบ่งปันแนวคิด ความรู้ และประวัติการทำงาน",
+    a: "เว็บนี้เป็นพื้นที่ส่วนตัวของผม ใช้แบ่งปันแนวคิด ความรู้ และประวัติการทำงาน",
   },
   {
     q: "ข้อมูลในเว็บนี้ใช้แทนคำแนะนำของแพทย์ได้ไหม",
     a: "ไม่ได้ครับ เนื้อหาเป็นความรู้ทั่วไปเพื่อประกอบการตัดสินใจ แต่ละคนมีสภาวะต่างกัน หากมีอาการ โรคประจำตัว หรือกำลังใช้ยา ควรปรึกษาแพทย์ที่ดูแลคุณโดยตรง",
-  },
-  {
-    q: "นัดหมายหรือสอบถามได้อย่างไร",
-    a: `นัดผ่านหน้านัดหมายของคลินิก หรือโทร ${CONTACT.phone} ได้เลยครับ การนัดล่วงหน้าจะสะดวกที่สุด`,
   },
   {
     q: "น้องเกลียวที่ทักทายอยู่หน้าเว็บคือใคร",
@@ -109,7 +99,7 @@ const FAQS = [
 const NAV = [
   { href: "#lifestyle", label: "ชีวิตที่สมดุล", en: "Lifestyle" },
   { href: "#approach", label: "แนวคิด", en: "Approach" },
-  { href: "#topics", label: "ความเชี่ยวชาญ", en: "Specializations" },
+  { href: "#topics", label: "หัวข้อความรู้", en: "Topics" },
   { href: "#about", label: "ประวัติ", en: "About" },
   { href: "#clinic", label: "คลินิก", en: "Clinic" },
   { href: "/blog", label: "บทความ", en: "Journal" },
@@ -117,13 +107,9 @@ const NAV = [
   { href: "#contact", label: "ติดต่อ", en: "Contact" },
 ] as const;
 
+// ช่องทางส่วนตัวเท่านั้น (ไม่ใช้ช่องทางของคลินิก เพื่อไม่ให้เข้าข่ายโฆษณาสถานพยาบาล)
 const CONTACT_ITEMS = [
   { icon: TikTokIcon, label: "TikTok", value: CONTACT.tiktokHandle, href: CONTACT.tiktokUrl, external: true },
-  { icon: PhoneIcon, label: "โทร", value: CONTACT.phone, href: telUrl, external: false },
-  { icon: MailIcon, label: "อีเมล", value: CONTACT.email, href: mailUrl, external: false },
-  { icon: FacebookIcon, label: "Facebook", value: CLINIC.name, href: CONTACT.facebookUrl, external: true },
-  { icon: InstagramIcon, label: "Instagram", value: "@120wellnessvilla", href: CONTACT.instagramUrl, external: true },
-  ...(lineUrl ? [{ icon: MessageIcon, label: "LINE", value: CONTACT.lineId, href: lineUrl, external: true }] : []),
 ];
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -152,10 +138,10 @@ export default function Home() {
             <LogoMark className="h-9 w-9" />
           </a>
           <div className="flex items-center gap-2">
-            <a href={SITE.ctaUrl} {...ext} className="btn btn-fresh btn-sm focus-ring">
-              {SITE.cta}
-            </a>
-            <MenuButton items={NAV} ctaHref={SITE.ctaUrl} ctaLabel={SITE.cta} />
+            <Link href="/blog" className="btn btn-fresh btn-sm focus-ring">
+              อ่านบทความ
+            </Link>
+            <MenuButton items={NAV} />
           </div>
         </div>
       </header>
@@ -205,7 +191,7 @@ export default function Home() {
               <span className="mt-3 block text-subheading font-bold uppercase tracking-tight">{SITE.fullName}</span>
             </h1>
             <p className="mt-3 text-small text-fg-muted">
-              แพทย์ด้านเวชศาสตร์ชะลอวัยและเวชศาสตร์ฟื้นฟู · {SITE.credentials}
+              {SITE.jobTitle} · {SITE.credentials}
             </p>
             <a
               href={CONTACT.tiktokUrl}
@@ -300,12 +286,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ความเชี่ยวชาญ */}
+        {/* หัวข้อความรู้ */}
         <section id="topics" className="bg-surface-2">
           <div className="mx-auto max-w-6xl px-5 py-20 md:py-28">
-            <p className="eyebrow reveal">Specializations</p>
+            <p className="eyebrow reveal">Topics</p>
             <h2 className="section-title reveal mt-3" style={d(80)}>
-              ความเชี่ยวชาญ
+              หัวข้อความรู้ที่ผมเขียน
             </h2>
             <div className="mt-12">
               <SpyList items={SPECIALTIES} />
@@ -354,34 +340,17 @@ export default function Home() {
         {/* คลินิก */}
         <section id="clinic" className="bg-surface-2 py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5">
-            <div className="reveal card grid gap-10 md:grid-cols-[1.2fr_1fr] md:p-12">
+            <div className="reveal card md:p-12">
               <div>
-                <p className="eyebrow">My Clinic</p>
-                <h2 className="section-title mt-3">{CLINIC.name}</h2>
-                <p className="mt-4 text-body text-fg-muted">
-                  ศูนย์สุขภาพที่เน้นเวชศาสตร์ป้องกันและเวชศาสตร์วิถีชีวิต ออกแบบการดูแลให้เหมาะกับแต่ละคน โดยมองหาต้นเหตุของปัญหาสุขภาพ
-                  ไม่ใช่แค่บรรเทาอาการ
-                </p>
+                <p className="eyebrow">Workplace</p>
+                <h2 className="section-title mt-3">สถานที่ปฏิบัติงาน</h2>
+                <p className="mt-4 text-body text-fg-muted">ปัจจุบันผมปฏิบัติงานที่ {CLINIC.name}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a href={CLINIC.url} {...ext} className="btn btn-primary focus-ring">
-                    ไปที่เว็บคลินิก
+                    เว็บไซต์ของสถานพยาบาล
                     <ExternalIcon className="h-5 w-5" />
                   </a>
-                  <a href={SITE.ctaUrl} {...ext} className="btn btn-outline focus-ring">
-                    นัดหมาย
-                  </a>
                 </div>
-              </div>
-              <div>
-                <p className="eyebrow">โปรแกรมของคลินิก</p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {CLINIC.programs.map((p) => (
-                    <li key={p} className="rounded-full border border-line bg-bg px-4 py-1.5 text-small text-fg">
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-label text-fg-muted">ความเหมาะสมของแต่ละโปรแกรมขึ้นอยู่กับการประเมินโดยแพทย์</p>
               </div>
             </div>
           </div>
@@ -464,18 +433,12 @@ export default function Home() {
             <div className="reveal">
               <p className="eyebrow-light">Contact</p>
               <h2 className="mt-3 text-balance font-display text-heading font-semibold">
-                ติดต่อสอบถาม <span className="italic text-fresh">หรือนัดหมาย</span>
+                ติดต่อ <span className="italic text-fresh">และติดตาม</span>
               </h2>
-              <p className="mt-4 text-body text-ivory/85">นัดล่วงหน้าผ่านหน้านัดหมายของคลินิก หรือโทรสอบถามได้เลยครับ</p>
-              <div className="mt-8">
-                <a href={SITE.ctaUrl} {...ext} className="btn btn-fresh focus-ring-light">
-                  {SITE.cta}
-                  <ArrowRightIcon className="h-5 w-5" />
-                </a>
-              </div>
+              <p className="mt-4 text-body text-ivory/85">ติดตามความรู้สุขภาพได้ทาง TikTok และบทความในเว็บนี้ครับ</p>
               <div className="relative mt-16 h-52">
                 <Mascot className="absolute bottom-0 left-0 w-40 cursor-pointer" />
-                <TipBubble tips={CONTACT_TIPS} className="absolute bottom-24 left-44 w-48" />
+                <TipBubble tips={CONTACT_TIPS} className="absolute bottom-24 left-40 w-44" />
               </div>
             </div>
             <div className="grid gap-4">

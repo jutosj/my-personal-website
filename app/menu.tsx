@@ -5,7 +5,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 type Item = { href: string; label: string; en: string };
 
 /** ปุ่มเมนูสี่เหลี่ยม เปิดแผงเต็มจอสีเขียวเข้ม (แบบ landonorris) */
-export function MenuButton({ items, ctaHref, ctaLabel }: { items: readonly Item[]; ctaHref: string; ctaLabel: string }) {
+export function MenuButton({ items }: { items: readonly Item[] }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -53,14 +53,6 @@ export function MenuButton({ items, ctaHref, ctaLabel }: { items: readonly Item[
               </li>
             ))}
           </ul>
-          <a
-            href={ctaHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-fresh focus-ring-light mt-12 self-start"
-          >
-            {ctaLabel}
-          </a>
         </div>
       )}
     </>

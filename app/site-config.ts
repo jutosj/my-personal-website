@@ -6,12 +6,17 @@ export const SITE = {
   name: "หมอกิต",
   fullName: "นพ. จุทศ จักกายชวดล",
   englishName: "Jutos Jakkaichawadol",
+  // ตำแหน่งทางวิชาชีพ ใช้ข้อความนี้ที่เดียวทั้งเว็บ
+  jobTitle: "แพทย์เฉพาะทางด้านเวชศาสตร์ป้องกัน",
+  jobTitleEn: "Preventive Medicine Physician",
+  // วุฒิที่รองรับคำว่า "เฉพาะทาง" (พ.ร.บ.วิชาชีพเวชกรรม ม.28) — ตรวจได้ที่ checkmd.tmc.or.th
+  specialty: "สาขาเวชศาสตร์ป้องกัน แขนงสาธารณสุขศาสตร์ (แพทยสภา)",
   credentials: "M.D., MBA, ABAARM",
-  descriptor: "Longevity & Regenerative Medicine",
-  eyebrow: "Longevity · Hormone · Regenerative Medicine",
-  title: "หมอกิต (นพ.จุทศ จักกายชวดล) | Longevity ฮอร์โมน และเวชศาสตร์ฟื้นฟู",
+  descriptor: "Preventive Medicine",
+  eyebrow: "Preventive Medicine Physician",
+  title: "หมอกิต (นพ.จุทศ จักกายชวดล) | แพทย์เฉพาะทางด้านเวชศาสตร์ป้องกัน",
   description:
-    "เว็บไซต์ส่วนตัวของ นพ.จุทศ จักกายชวดล (หมอกิต) แพทย์ด้านเวชศาสตร์ชะลอวัยและเวชศาสตร์ฟื้นฟู แบ่งปันความรู้เรื่อง Longevity ฮอร์โมน และเวชศาสตร์ป้องกัน ด้วยภาษาที่เข้าใจง่าย",
+    "เว็บไซต์ส่วนตัวของ นพ.จุทศ จักกายชวดล (หมอกิต) แพทย์เฉพาะทางด้านเวชศาสตร์ป้องกัน แบ่งปันความรู้สุขภาพเชิงป้องกันที่อ้างอิงงานวิจัยและแนวทางเวชปฏิบัติ ด้วยภาษาที่เข้าใจง่าย",
   headline: "สุขภาพยืนยาว เริ่มจากความเข้าใจที่ถูกต้อง",
   // ชื่ออื่นที่คนอาจใช้ค้นหา (ใส่ใน schema ให้ Google/AI ผูกเป็นคนเดียวกัน)
   alternateNames: ["หมอกิต", "นพ.จุทศ จักกายชวดล", "จุทศ จักกายชวดล", "Jutos Jakkaichawadol", "Dr. Jutos Jakkaichawadol", "Dr. Jutos", "drjutos"],
@@ -19,23 +24,12 @@ export const SITE = {
   url: "https://drjutos.vercel.app",
   // เลขใบอนุญาตประกอบวิชาชีพเวชกรรม (แสดงในหน้าประวัติและท้ายบทความ)
   licenseNo: "ว.54474",
-  cta: "นัดปรึกษาที่คลินิก",
-  ctaUrl: "https://120wellnessvilla.com/make-an-appointment/",
 } as const;
 
 export const CLINIC = {
   name: "120 Wellness Villa Clinic",
   url: "https://120wellnessvilla.com/",
   mapUrl: "https://120wellnessvilla.com/contact-us/",
-  programs: [
-    "การตรวจสุขภาพเชิงลึก",
-    "การล้างพิษ (Detoxification)",
-    "การปรับสมดุลฮอร์โมน",
-    "การควบคุมน้ำหนัก",
-    "สารน้ำและวิตามินทางหลอดเลือด (IV Nutrient)",
-    "วิตามินและอาหารเสริมเฉพาะบุคคล",
-    "การฟื้นฟูผิว",
-  ],
 } as const;
 
 export const CONTACT = {
