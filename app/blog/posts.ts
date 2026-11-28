@@ -37,7 +37,7 @@ const pubmed = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
 export const POSTS: Post[] = [
   {
     slug: "apob",
-    status: "draft",
+    status: "published",
     title: "ApoB คืออะไร ต่างจาก LDL อย่างไร และใครควรตรวจ",
     seoTitle: "ApoB คืออะไร ค่าปกติ ต่างจาก LDL อย่างไร | หมอกิต",
     description:
@@ -46,6 +46,7 @@ export const POSTS: Post[] = [
     keywords: ["ApoB", "apolipoprotein B", "ApoB คืออะไร", "ApoB ค่าปกติ", "LDL", "non-HDL", "ไขมันในเลือด", "หลอดเลือดแข็ง"],
     datePublished: "2026-11-28T09:00:00+07:00",
     dateModified: "2026-11-28T09:00:00+07:00",
+    reviewedAt: "2026-11-28",
     readingMinutes: 7,
     answer:
       "ApoB (apolipoprotein B) คือโปรตีนที่อยู่บนอนุภาคไขมันทุกชนิดที่ก่อหลอดเลือดแข็ง อนุภาคละ 1 โมเลกุล ค่า ApoB จึงบอก “จำนวนอนุภาค” ขณะที่ LDL-C บอก “ปริมาณโคเลสเตอรอล” ในอนุภาคเหล่านั้น ส่วนใหญ่สองค่านี้ไปทางเดียวกัน แต่ในคนที่ไตรกลีเซอไรด์สูง เบาหวาน อ้วนลงพุง หรือกินยาลดไขมันอยู่ สองค่านี้อาจไม่ตรงกัน และงานวิจัยพบว่าเมื่อขัดกัน ความเสี่ยงหลอดเลือดจะไปตาม ApoB",
