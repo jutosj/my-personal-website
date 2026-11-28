@@ -5,6 +5,7 @@
 export const SITE = {
   name: "หมอกิต",
   fullName: "นพ. จุทศ จักกายชวดล",
+  englishName: "Jutos Jakkaichawadol",
   credentials: "M.D., MBA, ABAARM",
   descriptor: "Longevity & Regenerative Medicine",
   eyebrow: "Longevity · Hormone · Regenerative Medicine",
@@ -13,11 +14,11 @@ export const SITE = {
     "เว็บไซต์ส่วนตัวของ นพ.จุทศ จักกายชวดล (หมอกิต) แพทย์ด้านเวชศาสตร์ชะลอวัยและเวชศาสตร์ฟื้นฟู แบ่งปันความรู้เรื่อง Longevity ฮอร์โมน และเวชศาสตร์ป้องกัน ด้วยภาษาที่เข้าใจง่าย",
   headline: "สุขภาพยืนยาว เริ่มจากความเข้าใจที่ถูกต้อง",
   // ชื่ออื่นที่คนอาจใช้ค้นหา (ใส่ใน schema ให้ Google/AI ผูกเป็นคนเดียวกัน)
-  alternateNames: ["หมอกิต", "นพ.จุทศ จักกายชวดล", "จุทศ จักกายชวดล", "Dr. Jutos", "drjutos"],
+  alternateNames: ["หมอกิต", "นพ.จุทศ จักกายชวดล", "จุทศ จักกายชวดล", "Jutos Jakkaichawadol", "Dr. Jutos Jakkaichawadol", "Dr. Jutos", "drjutos"],
   // URL หลักของเว็บ (canonical) — เปลี่ยนเมื่อมีโดเมนของตัวเอง
   url: "https://drjutos.vercel.app",
-  // เลขใบอนุญาตประกอบวิชาชีพเวชกรรม (เลข ว.) — ยังไม่มีข้อมูล ใส่แล้วจะแสดงในหน้าประวัติและท้ายบทความ
-  licenseNo: "",
+  // เลขใบอนุญาตประกอบวิชาชีพเวชกรรม (แสดงในหน้าประวัติและท้ายบทความ)
+  licenseNo: "ว.54474",
   cta: "นัดปรึกษาที่คลินิก",
   ctaUrl: "https://120wellnessvilla.com/make-an-appointment/",
 } as const;

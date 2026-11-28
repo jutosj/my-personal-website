@@ -7,7 +7,7 @@ import { CLINIC, CONTACT, SITE } from "../site-config";
 import { SubFooter, SubHeader } from "../sub-header";
 
 export const metadata: Metadata = {
-  title: `หมอกิต นพ.จุทศ จักกายชวดล คือใคร | ประวัติและความเชี่ยวชาญ`,
+  title: `หมอกิต นพ.จุทศ จักกายชวดล (Dr. Jutos Jakkaichawadol) | ประวัติ`,
   description: `ประวัติ ${SITE.fullName} (${SITE.name}) ${SITE.credentials} แพทย์ด้าน Longevity ฮอร์โมน และเวชศาสตร์ฟื้นฟู ที่ ${CLINIC.name} การศึกษา วุฒิบัตร และช่องทางติดตาม`,
   alternates: { canonical: "/about" },
   openGraph: { type: "profile", url: "/about", title: `${SITE.fullName} (${SITE.name})`, locale: "th_TH" },
@@ -33,7 +33,9 @@ export default function AboutPage() {
             <h1 className="mt-3 font-display text-display font-semibold text-fg">
               {SITE.fullName} <span className="whitespace-nowrap">({SITE.name})</span>
             </h1>
-            <p className="mt-2 text-subheading text-fresh">{SITE.credentials}</p>
+            <p className="mt-2 text-subheading text-fresh">
+              Dr. {SITE.englishName}, {SITE.credentials}
+            </p>
             <p className="mt-6 text-body text-fg-muted">
               ผม {SITE.fullName} หรือ “{SITE.name}” แพทย์ด้านเวชศาสตร์ชะลอวัยและเวชศาสตร์ฟื้นฟู (Longevity & Regenerative Medicine)
               ประจำ {CLINIC.name} จบแพทยศาสตรบัณฑิตจากจุฬาลงกรณ์มหาวิทยาลัย ได้วุฒิบัตร ABAARM จาก American Board of Anti-Aging and Regenerative
